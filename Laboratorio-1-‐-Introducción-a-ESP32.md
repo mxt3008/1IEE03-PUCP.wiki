@@ -345,7 +345,7 @@ Un error frecuente en principiantes es invertir polaridades o conectar dispositi
 
 El LED (Light Emitting Diode) es el componente más simple para comprobar el funcionamiento de los pines de salida del ESP32. Debido a su naturaleza, requiere una **resistencia en serie** para limitar la corriente y evitar daños tanto al LED como al microcontrolador.
 
-### Conexión típica
+#### 2.1.2.1. Conexión típica
 
 - El **ánodo** (pata larga) se conecta a un GPIO del ESP32 mediante una resistencia de 220–330 Ω.
 - El **cátodo** (pata corta) se conecta a **GND**.
@@ -370,7 +370,7 @@ Una vez conectado, el LED puede controlarse mediante `digitalWrite()`, estableci
 
 El pulsador es un interruptor momentáneo que une sus terminales cuando se presiona. Para que el ESP32 pueda detectar su estado de manera confiable, es necesario definir un valor lógico estable cuando el botón **no** está siendo presionado. Esto se consigue utilizando resistencias de *pull-up* o *pull-down*. Para eliminar el efecto de rebote de estos componentes, se puede emplear un condensador en paralelo.
 
-### Pull-up
+#### 2.1.3.1. Pull-up
 
 En una configuración con pull-up, el pin se mantiene en estado HIGH por defecto, y al presionar el botón se conecta a GND, produciendo un estado LOW.
 
@@ -386,7 +386,7 @@ Figura 8. Configuración pull-up para un pulsador.
 </figcaption>
 </figure>
 
-### Pull-down
+#### 2.1.3.2. Pull-down
 
 En una configuración con pull-down, el pin permanece en LOW hasta que el botón es presionado y conecta el pin a 3.3 V.
 
@@ -402,7 +402,7 @@ Figura 9. Configuración pull-down para un pulsador.
 </figcaption>
 </figure>
 
-### Pull-up interno
+#### 2.1.3.3. Pull-up interno
 
 El ESP32 incorpora resistencias internas, por lo que puede usarse la configuración:
 
