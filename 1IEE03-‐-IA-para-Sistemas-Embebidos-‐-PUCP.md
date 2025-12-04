@@ -1,2 +1,1 @@
-# Welcome to the 1IEE03-PUCP wiki!
-
+## Indicaciones generales para el curso
