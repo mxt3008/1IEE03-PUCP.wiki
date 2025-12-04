@@ -381,7 +381,7 @@ En una configuración con pull-up, el pin se mantiene en estado HIGH por defecto
 </p>
 <figcaption>
 <p align="center">
-Figura 8. Configuración pull-up para un pulsador.
+Figura 8. Configuración pull-up para un pulsador. [6]
 </p>
 </figcaption>
 </figure>
@@ -397,7 +397,7 @@ En una configuración con pull-down, el pin permanece en LOW hasta que el botón
 </p>
 <figcaption>
 <p align="center">
-Figura 9. Configuración pull-down para un pulsador.
+Figura 9. Configuración pull-down para un pulsador. [6]
 </p>
 </figcaption>
 </figure>
@@ -410,3 +410,4 @@ El ESP32 incorpora resistencias internas, por lo que puede usarse la configuraci
 pinMode(pinBoton, INPUT_PULLUP);
 ```
 En este caso, el botón se conecta directamente entre el pin y GND. Esta es la configuración recomendada en el laboratorio por su simplicidad y estabilidad.
+
