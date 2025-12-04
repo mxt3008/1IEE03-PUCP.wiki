@@ -574,3 +574,146 @@ Antes de conectar el ESP32 al computador, el estudiante debe verificar:
 - El cable USB es de datos.
 
 Estas precauciones son indispensables para evitar daños en el microcontrolador y garantizar un funcionamiento correcto del circuito durante el laboratorio.
+
+***
+
+# 3. Periféricos del ESP32
+
+El ESP32-WROOM-32 es un microcontrolador altamente integrado que ofrece una amplia variedad de periféricos destinados al control de dispositivos externos, lectura de sensores, comunicación digital y generación de señales. Dominar estos periféricos es fundamental para el trabajo en la presente sesión y es la base para aplicaciones más avanzadas, incluyendo control, adquisición de datos e inteligencia artificial embebida.
+
+A diferencia de plataformas con sistema operativo, el ESP32 ejecuta un firmware que interactúa directamente con el hardware. Esto permite un control de bajo nivel sobre los pines, tiempos, interrupciones y buses de comunicación. En este capítulo se describen los periféricos esenciales que se utilizarán en el laboratorio de introducción.
+
+## 3.1. GPIO (General Purpose Input/Output)
+
+Los GPIO son pines configurables que permiten al ESP32 leer señales digitales externas o generar niveles lógicos para controlar actuadores. Cada pin puede configurarse como entrada o salida mediante `pinMode()`.
+
+En entrada digital, el microcontrolador interpreta los niveles lógicos de 0 V (LOW) y 3.3 V (HIGH). En salida, los GPIO pueden entregar corriente limitada para activar componentes como LEDs o buzzers, siempre respetando la corriente máxima permitida (≈12 mA por pin).
+
+El ESP32 cuenta con múltiples GPIO disponibles, aunque algunos están reservados para funciones internas o de arranque; por ello, en el laboratorio se emplearán únicamente los GPIO recomendados para uso general (GPIO 2, 4, 5, 12, 13, 14, 15, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33).
+
+Las funciones principales para su uso son:
+
+```cpp
+pinMode(pin, INPUT);
+pinMode(pin, INPUT_PULLUP);
+pinMode(pin, OUTPUT);
+
+digitalWrite(pin, HIGH);
+digitalWrite(pin, LOW);
+
+int estado = digitalRead(pin);
+```
+
+## 3.2. ADC (Conversor Analógico-Digital)
+
+El ESP32 integra dos conversores ADC de 12 bits, con capacidad para leer señales analógicas en un rango aproximado de 0 a 3.3 V y convertirlas en valores entre 0 y 4095.
+
+Los pines ADC disponibles en el módulo son: GPIO 32, 33, 34, 35, 36 y 39, siendo los últimos cuatro solo de entrada.
+
+Este periférico permite trabajar con sensores como LDRs, potenciómetros, divisores de voltaje y cualquier señal analógica compatible. La lectura se realiza mediante:
+
+```cpp
+int valor = analogRead(pinADC);
+```
+
+El valor leído puede fluctuar ligeramente debido al ruido interno del microcontrolador, por lo que es común aplicar promedios o filtrado básico.
+
+## 3.3. PWM (Modulación por Ancho de Pulso)
+
+El PWM permite generar señales digitales que simulan un comportamiento analógico mediante la variación del ciclo de trabajo (duty cycle). Aunque el ESP32 cuenta con un sistema PWM avanzado (LEDC), en esta sesión introductoria se emplearán funciones básicas o librerías simples para controlar dispositivos como buzzers o servomotores.
+
+El PWM puede utilizarse, por ejemplo, para regular brillo de LEDs o velocidad de actuadores. En su forma estándar, el ciclo de trabajo se define entre 0% y 100%, donde un valor alto produce mayor intensidad o energía sobre el componente conectado.
+
+```cpp
+ledcSetup(0, 5000, 8);      // canal 0, 5 kHz, 8 bits
+ledcAttachPin(5, 0);        // pin 5 al canal 0
+ledcWrite(0, 128);          // brillo medio (50%)
+```
+
+Este ejemplo establece una señal PWM de 8 bits, donde 0 apaga el LED y 255 lo enciende al máximo.
+
+En prácticas básicas, se emplea la función `analogWrite()` o equivalentes según la configuración del entorno elegido.
+
+## 3.4. UART (Comunicación serial)
+
+La comunicación serial UART permite intercambiar información entre el ESP32 y otros dispositivos, pero en el contexto de este laboratorio se utiliza principalmente para enviar mensajes al computador mediante el **Monitor Serial** del Arduino IDE.
+
+Es útil para depurar programas, mostrar lecturas de sensores, verificar estados lógicos y comprender el comportamiento interno del dispositivo durante la ejecución. Para iniciar la comunicación se utiliza:
+
+```cpp
+Serial.begin(115200);
+Serial.println("Mensaje inicial");
+```
+
+Este periférico será utilizado extensamente durante el laboratorio para observar valores analógicos y digitales.
+
+## 3.5. I²C
+
+El bus I²C permite la comunicación con sensores y módulos que utilizan este protocolo. Es un sistema de dos cables: SDA (datos) y SCL (reloj). El ESP32 cuenta con múltiples controladores I²C y permite asignar pines flexibles, aunque en el laboratorio se emplearán los pines estándar:
+
+- SDA → GPIO 21
+- SCL → GPIO 22
+
+Un ejemplo típico consiste en iniciar el bus y consultar un dispositivo:
+
+```cpp
+Wire.begin(21, 22);     // SDA = 21, SCL = 22
+Wire.beginTransmission(0x40);
+Wire.endTransmission();
+```
+
+Aquí se verifica que un sensor con dirección **0x40** responde correctamente al bus.
+
+Este protocolo se utiliza con sensores digitales más avanzados (como acelerómetros, giroscopios o pantallas), aunque en esta primera sesión su uso será solo referencial.
+
+## 3.6. SPI
+
+SPI es otro bus de comunicación digital utilizado para dispositivos de alta velocidad como memorias externas, pantallas o sensores específicos. Consta de las líneas MOSI, MISO, SCK y CS.
+
+El bus SPI permite intercambiar datos de alta velocidad con módulos externos. Un ejemplo mínimo consiste en iniciar el bus y enviar un byte:
+
+```cpp
+SPI.begin();
+SPI.transfer(0x55);     // envía un byte al dispositivo SPI
+```
+
+Este tipo de operación se usa en pantallas, memorias o sensores que requieren comunicación rápida.
+
+Aunque el ESP32 permite configurar varios buses SPI, en este curso su utilización será opcional y no se aborda en esta sesión introductoria más allá de su mención.
+
+## 3.7. Temporizadores y funciones de tiempo
+
+El ESP32 ofrece temporizadores internos que permiten medir intervalos de tiempo, controlar retardos y coordinar procesos periódicos. El uso más básico se realiza a través de las funciones estándar:
+
+```cpp
+delay(tiempo_ms);
+millis();
+micros();
+```
+
+Estas funciones permiten temporizar acciones como parpadeos, lecturas periódicas o generación de patrones.
+
+## 3.8. Interrupciones
+
+Algunos pines del ESP32 pueden configurarse para generar interrupciones ante cambios de estado. Esto permite reaccionar inmediatamente a eventos externos, como la presión de un botón o la llegada de un pulso.
+
+El ESP32 puede ejecutar una función automáticamente cuando cambia el estado de un pin, por ejemplo un pulsador:
+
+```cpp
+attachInterrupt(digitalPinToInterrupt(4), miISR, RISING);
+```
+
+La función `miISR` se ejecutará cada vez que el pin 4 detecte un flanco ascendente, permitiendo reaccionar instantáneamente a eventos externos.
+
+Si bien las interrupciones son una herramienta fundamental en aplicaciones avanzadas, en esta primera sesión se mencionan únicamente a modo informativo.
+
+## 3.9. Uso práctico durante el laboratorio
+
+Durante la práctica del laboratorio se emplearán principalmente:
+
+- GPIO para lectura de pulsadores y control de LEDs.
+- ADC para lectura de sensores analógicos (LDR o potenciómetro).
+- PWM para controlar un buzzer o modular señales simples.
+- UART para visualizar datos en el Monitor Serial.
+
+El objetivo es que el estudiante logre configurar correctamente estos periféricos, interpretar su funcionamiento y aplicarlos en circuitos básicos con el ESP32-WROOM-32.
