@@ -411,3 +411,166 @@ pinMode(pinBoton, INPUT_PULLUP);
 ```
 En este caso, el botón se conecta directamente entre el pin y GND. Esta es la configuración recomendada en el laboratorio por su simplicidad y estabilidad.
 
+### 2.1.4. Resistencias
+
+Las resistencias se utilizan para:
+
+1. **Limitar corriente** (por ejemplo, en LEDs).
+2. **Formar divisores de voltaje** (como en sensores LDR).
+3. **Estabilizar entradas digitales** (pull-up y pull-down externos).
+
+Durante la sesión se emplearán principalmente resistencias de 220 Ω, 330 Ω y 10 kΩ.
+
+<figure>
+<p align="center">
+<img width="200" height="200" img src="https://github.com/user-attachments/assets/477ad118-53d0-4e78-98f2-e97d4136190e ">
+<img width="200" height="200" img src="https://github.com/user-attachments/assets/4e663846-d88b-421c-bcc8-f9d6d0037de8 ">
+<img width="200" height="200" img src="https://github.com/user-attachments/assets/7e107171-cfa1-43db-9e8b-997b5515ffc6 ">
+</p>
+<figcaption>
+<p align="center">
+Figura 10. Resistencias eléctricas de 220 Ω, 330 Ω y 10 kΩ, respectivamente. [7]
+</p>
+</figcaption>
+</figure>
+
+Su lectura mediante código no es posible directamente; se utilizan como elementos pasivos en el circuito.
+
+### **2.1.5. Protoboard y cables**
+
+El protoboard consta de:
+
+- **Rieles laterales**: normalmente usados para distribución de alimentación. Todos los pines están conectados entre sí en una misma fila.
+- **Matriz central**: grupos de cinco terminales conectados entre sí verticalmente.
+
+<figure>
+<p align="center">
+<img width="562" height="400" img src="https://github.com/user-attachments/assets/32f2a517-90b6-451f-a9c8-badef1b9aa2a ">
+</p>
+<figcaption>
+<p align="center">
+Figura 11. Protoboard. En los extremos pueden observarse los rieles laterales (azul y rojo), mientras que en la matriz central se observan los rieles verticales. [8]
+</p>
+</figcaption>
+</figure>
+
+
+Es fundamental colocar los componentes correctamente: un error común es insertar un LED en la misma línea de continuidad, lo cual produce un cortocircuito silencioso (el LED nunca enciende). Los jumpers macho–macho permiten enlazar el ESP32 con la protoboard.
+
+### **2.1.6. Sensores básicos**
+
+#### 2.1.6.1. LDR (Fotoresistencia)
+
+El LDR varía su resistencia según la cantidad de luz recibida. Para poder leer su valor mediante el ADC del ESP32, debe colocarse en un **divisor de voltaje**, por ejemplo:
+
+- LDR entre 3.3 V y el pin ADC (GPIO 34, 35, 36 o 39).
+- Resistencia fija de 10 kΩ desde el pin ADC a GND.
+
+<figure>
+<p align="center">
+<img width="323" height="400" img src="https://github.com/user-attachments/assets/8d13d6fe-f760-4195-a63d-f8dd3352eaa8">
+<img width="400" height="400" img src="https://github.com/user-attachments/assets/1d0a7526-62e2-4e36-b8c0-9e4b17fae055">
+</p>
+<figcaption>
+<p align="center">
+Figura 12. LDR y su conexión con el ESP32. [9]
+</p>
+</figcaption>
+</figure>
+
+El ESP32 realiza una lectura analógica en rango 0–4095, donde valores altos corresponden normalmente a mayor intensidad luminosa (dependiendo de cómo se orientó el divisor).
+
+#### 2.1.6.2. Potenciómetro
+
+En algunos casos se utilizará un potenciómetro como sensor analógico de referencia. El terminal central se conecta al ADC del ESP32 y los dos restantes a 3.3 V y GND.
+
+Esto permite crear un valor analógico regulable para pruebas de lectura.
+
+<figure>
+<p align="center">
+<img width="507" height="400" img src="https://github.com/user-attachments/assets/be5551ed-f7cd-4fd5-bdae-9832d734c7e9">
+<img width="341" height="400" img src="https://github.com/user-attachments/assets/3ad6665d-5b3c-4e48-9b1e-88a33952c80e">
+</p>
+<figcaption>
+<p align="center">
+Figura 13. Potenciómetro y su conexión con el ESP32. [10]
+</p>
+</figcaption>
+</figure>
+
+## **2.7. Actuadores básicos**
+
+### 2.7.1. Buzzer
+
+Existen dos tipos de buzzer: activo y pasivo.
+
+Para efectos de la sesión:
+
+- El buzzer **activo** produce un sonido al recibir un nivel HIGH.
+- El buzzer **pasivo** requiere una señal PWM para generar tonos específicos.
+
+<figure>
+<p align="center">
+<img width="448" height="400" img src="https://github.com/user-attachments/assets/497e1764-f208-401a-a718-4e516eba2d71">
+<img width="367" height="400" img src="https://github.com/user-attachments/assets/fb902b54-f984-44d4-86d6-a0f3a4ee9b62">
+</p>
+<figcaption>
+<p align="center">
+Figura 14. Buzzer y su conexión con el ESP32. [11]
+</p>
+</figcaption>
+</figure>
+
+Ambos se conectan entre un GPIO y GND. En algunos modelos es necesario incluir una resistencia para evitar corrientes excesivas.
+
+### 2.7.2. Servo
+
+El servomotor de tipo SG90 puede controlarse desde el ESP32 mediante pulsos PWM, utilizando la librería `ESP32Servo.h`.
+
+El cable amarillo o naranja (señal) se conecta a un GPIO con capacidad PWM, el cable rojo a 5 V y el cable marrón a GND.
+
+<figure>
+<p align="center">
+<img width="549" height="400" img src="https://github.com/user-attachments/assets/7824f2e3-316f-4397-9d20-ee902f024416">
+<img width="400" height="400" img src="https://github.com/user-attachments/assets/8b18402d-9559-4d66-bdf4-e6b5eff1f267">
+</p>
+<figcaption>
+<p align="center">
+Figura 15. Servomotor y su conexión con el ESP32. [12]
+</p>
+</figcaption>
+</figure>
+
+
+### 2.7.3. Sensor ultrasónico
+
+El HC-SR04 permite medir distancia mediante ultrasonido. Utiliza un pin **TRIG** para enviar un pulso y un pin **ECHO** para recibir el eco. El tiempo del pulso recibido es proporcional a la distancia al objeto.
+
+La conexión típica es: TRIG a un GPIO de salida, ECHO a un GPIO de entrada (con divisor resistivo para bajar de 5 V a 3.3 V), VCC a 5 V y GND a tierra. En caso de contar con el módulo HC-SR04+, es posible alimentarlo directamente con 3.3 V, y conectar el pin ECHO directamente al ESP32.
+
+<figure>
+<p align="center">
+<img width="568" height="400" img src="https://github.com/user-attachments/assets/364cdf51-6c69-4a7a-9a8d-9fb631f2a061">
+<img width="400" height="400" img src="https://github.com/user-attachments/assets/af68aaa4-3c72-4646-8fdb-ba3679fcff8b">
+</p>
+<figcaption>
+<p align="center">
+Figura 16. Sensor ultrasónico HC-SR04 y su conexión con el ESP32. [13]
+</p>
+</figcaption>
+</figure>
+
+Es útil para detectar obstáculos o estimar proximidad en aplicaciones básicas.
+
+## **2.2. Reglas de seguridad**
+
+Antes de conectar el ESP32 al computador, el estudiante debe verificar:
+
+- No existen conexiones entre 3.3 V y GND.
+- No hay ningún pin conectado directamente a 5 V.
+- Los LEDs siempre tienen resistencia en serie.
+- Los botones tienen pull-up o pull-down válido.
+- La placa no toca superficies metálicas.
+- El cable USB es de datos.
+
+Estas precauciones son indispensables para evitar daños en el microcontrolador y garantizar un funcionamiento correcto del circuito durante el laboratorio.
