@@ -717,3 +717,4 @@ Durante la práctica del laboratorio se emplearán principalmente:
 - UART para visualizar datos en el Monitor Serial.
 
 El objetivo es que el estudiante logre configurar correctamente estos periféricos, interpretar su funcionamiento y aplicarlos en circuitos básicos con el ESP32-WROOM-32.
+
