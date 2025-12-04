@@ -112,7 +112,7 @@ La placa de desarrollo del ESP32-WROOM-32 expone múltiples interfaces digitales
 </p>
 <figcaption>
 <p align="center">
-Figura 3. Distribución de pines del ESP32. Un pin puede cumplir múltiples funciones. [3]
+Figura 3. Distribución de pines del microcontrolador ESP32.No refleja la distribución final de pines en la placa de desarrollo. [3]
 </p>
 </figcaption>
 </figure>
@@ -144,3 +144,269 @@ Tabla 1. Niveles de voltaje máximos, mínimos y típicos para los pines del ESP
 </figcaption>
 </figure>
 
+### 1.2.5. Distribución de pines - Pinout
+
+El módulo de 38 pines basado en el ESP32-WROOM-32 organiza sus pines alrededor de la placa, con funciones específicas:
+
+- Pines de alimentación: 5V, 3.3V y GND.
+- GPIO de uso general: distribuidos irregularmente en ambos laterales.
+- Pines especiales:
+    - GPIO 0, 2, 15 → implicados en el proceso de arranque.
+    - GPIO 34–39 → entradas analógicas exclusivamente (no salida).
+    - GPIO 25 y 26 → DAC.
+    - GPIO 18 y 19 → SPI común.
+    - GPIO 21 y 22 → I²C por defecto (SDA, SCL).
+- Pines UART: TX0, RX0 usados para programación mediante USB.
+
+<figure>
+<p align="center">
+<img width="1324" height="540" img src="https://github.com/user-attachments/assets/88ce304a-5e40-42af-a1cd-1c727c9fb307">
+</p>
+<figcaption>
+<p align="center">
+Figura 5. Distribución de pines para la placa de desarrollo ESP32. Un pin puede cumplir múltiples funciones. [5]
+</p>
+</figcaption>
+</figure>
+
+## 1.3. Software
+
+La programación del ESP32 se realiza mediante un entorno de desarrollo para microcontroladores. Para esta guía introductoria se utilizará exclusivamente el Arduino IDE, seleccionando la tarjeta ESP32 y cargando el firmware directamente a través del puerto USB.
+
+### 1.3.1. Arduino IDE
+
+El Arduino IDE permite escribir programas (llamados *sketches*) utilizando una estructura estándar compuesta por dos partes principales:
+
+- `setup()`: se ejecuta una sola vez al iniciar el ESP32. Aquí se configuran pines, se inicializa el puerto serial, y se preparan librerías o sensores.
+- `loop()`: se ejecuta de manera repetitiva. En esta sección se realizan las lecturas de sensores, cálculos, comparaciones, y control de actuadores.
+
+<figure>
+<p align="center">
+<img width="1000" height="654" img src=" https://github.com/user-attachments/assets/5ad04a4b-9f7c-4e7c-a2b9-e7c7eb28fca3">
+</p>
+<figcaption>
+<p align="center">
+Figura 6. Interfaz principal de la plataforma Arduino IDE.
+</p>
+</figcaption>
+</figure>
+
+El IDE integra un compilador, un administrador de librerías y un monitor serial, lo que facilita el proceso de desarrollo y depuración. Para usar el ESP32 es necesario instalar el **core oficial de Espressif** desde el Gestor de Placas.
+
+### 1.3.2. Estructura de un proyecto
+
+Un proyecto básico para ESP32 consiste en:
+
+- Declaración de variables y constantes.
+- Inclusión de librerías (`#include <WiFi.h>`, `#include <ESP32Servo.h>`, etc.).
+- `setup()` con inicialización de periféricos.
+- `loop()` con la lógica que se repetirá indefinidamente.
+- Funciones auxiliares en caso de tareas específicas.
+
+
+Ejemplo mínimo:
+
+```cpp
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(2, HIGH);
+  delay(500);
+  digitalWrite(2, LOW);
+  delay(500);
+}
+```
+
+
+La programación en Arduino IDE para ESP32 utiliza C/C++ simplificado, pero permite emplear estructuras más avanzadas si se requieren en proyectos de IA o procesamiento de datos en laboratorios posteriores.
+
+### 1.3.3. Puerto serial
+
+El puerto serial es una herramienta esencial para observar el comportamiento del sistema. Permite imprimir valores de sensores, mensajes de depuración o cualquier información relevante mientras el programa está en ejecución.
+
+Ejemplo básico:
+
+```cpp
+Serial.println("Lectura del sensor:");
+Serial.println(valor);
+```
+
+El monitor serial del Arduino IDE permite visualizar estos mensajes en tiempo real, lo cual es fundamental durante el laboratorio para verificar conexiones, leer valores analógicos, observar umbrales o generar datasets para ejercicios posteriores de IA.
+
+### **1.3.4. Lenguaje y librerías**
+
+El lenguaje utilizado es **C/C++**, ampliamente usado en sistemas embebidos por su eficiencia. El framework de Arduino proporciona funciones simplificadas para controlar el hardware (como `digitalWrite()`, `analogRead()`, `delay()`), pero también es posible trabajar con librerías externas para sensores, actuadores y módulos de comunicación.
+
+Esta capacidad de extender el entorno permitirá que en la guía 2 se introduzcan librerías orientadas a procesamiento de datos y TinyML.
+
+### **1.3.5. Instrucciones de control**
+
+Las instrucciones fundamentales en C/C++ permiten establecer la lógica del programa:
+
+- `if` y `else`: decisiones basadas en condiciones.
+- `for`: repeticiones con contador.
+- `while`: ejecución continua mientras se cumpla una condición.
+
+Ejemplos:
+
+```cpp
+int valor = analogRead(34); // lectura del ADC (0–4095)
+
+if (valor > 2000) {
+  digitalWrite(ledPin, HIGH);    // encender LED
+} else {
+  digitalWrite(ledPin, LOW);     // apagar LED
+}
+```
+
+```cpp
+for (int i = 0; i < 10; i++) {
+  digitalWrite(ledPin, HIGH);
+  delay(200);
+  digitalWrite(ledPin, LOW);
+  delay(200);
+}
+```
+
+```cpp
+while (digitalRead(botonPin) == LOW) {
+  // El ESP32 no avanza hasta que el botón sea presionado
+  Serial.println("Esperando...");
+  delay(200);
+}
+Serial.println("Botón presionado");
+```
+
+Estas estructuras serán esenciales para interpretar sensores y controlar actuadores durante la primera sesión.
+
+
+### 1.3.6. Comandos útiles
+
+En el ESP32, algunos comandos son fundamentales para depurar y comprender el funcionamiento del sistema. A continuación se presentan los más utilizados en los laboratorios:
+
+**Configuración de pines:**
+```cpp
+pinMode(pin, INPUT);
+pinMode(pin, OUTPUT);
+pinMode(pin, INPUT_PULLUP);
+```
+**Lectura y escritura digital:**
+```cpp
+digitalWrite(pin, HIGH);
+digitalWrite(pin, LOW);
+int estado = digitalRead(pin);
+```
+**Lectura analógica (ADC):**
+```cpp
+int valor = analogRead(pin); // rango 0–4095
+```
+**PWM (control de brillo o velocidad):**
+```cpp
+ledcAttachPin(pin, canal);
+ledcSetup(canal, frecuencia, resolucion);
+ledcWrite(canal, dutyCycle);
+```
+**Temporización:**
+```cpp
+delay(ms);
+```
+**Comunicación serial:**
+```cpp
+Serial.begin(115200);
+Serial.print("Valor: ");
+Serial.println(valor);
+```
+  
+Estos comandos serán utilizados durante el laboratorio 1 para realizar pruebas con LED, botones, sensores simples y periféricos básicos.
+
+
+***
+# 2. Elementos de uso común
+
+En esta sección se presentan los componentes electrónicos básicos que se emplearán durante el laboratorio de introducción al ESP32. Estos elementos permiten realizar experiencias iniciales de entrada/salida, comprender las capacidades de los pines del microcontrolador y establecer los fundamentos para prácticas más avanzadas en sesiones posteriores. Los ejemplos aquí descritos están orientados a conexiones simples y seguras, considerando siempre las limitaciones eléctricas del ESP32, particularmente su operación dominante a 3.3 V.
+
+## 2.1. Conexiones eléctricas básicas
+
+El ESP32-WROOM-32 opera con tensiones de **3.3 V**, tanto en sus pines digitales como analógicos. Este nivel de voltaje determina el modo en que se deben conectar sensores pasivos, pulsadores, LEDs y otros elementos básicos durante el laboratorio.
+
+Para realizar conexiones se empleará una **protoboard**, que permite armar y modificar circuitos sin soldadura. Cada columna y fila posee continuidad interna, por lo que debe entenderse su distribución antes de realizar un montaje. Los rieles laterales suelen utilizarse como líneas de alimentación (3.3 V y GND), mientras que la matriz central permite conectar componentes individuales.
+
+### 2.1.1. Polaridad y conexión segura
+Un error frecuente en principiantes es invertir polaridades o conectar dispositivos directamente a pines sin resistencia. En todas las prácticas es indispensable revisar que:
+
+- Los LEDs estén siempre acompañados de una resistencia limitadora.
+- Los sensores que forman divisores (como un LDR) se conecten correctamente entre 3.3 V, GND y un pin ADC.
+- **No se conecte nunca un pin GPIO a 5 V.**
+
+### 2.1.2. LEDs
+
+El LED (Light Emitting Diode) es el componente más simple para comprobar el funcionamiento de los pines de salida del ESP32. Debido a su naturaleza, requiere una **resistencia en serie** para limitar la corriente y evitar daños tanto al LED como al microcontrolador.
+
+### Conexión típica
+
+- El **ánodo** (pata larga) se conecta a un GPIO del ESP32 mediante una resistencia de 220–330 Ω.
+- El **cátodo** (pata corta) se conecta a **GND**.
+
+La resistencia cumple la función de estabilizar el flujo de corriente, evitando que esta exceda la capacidad de salida del pin.
+
+<figure>
+<p align="center">
+<img width="306" height="300" img src=" https://github.com/user-attachments/assets/f0378130-d315-4771-8755-61b5e302b625">
+</p>
+<figcaption>
+<p align="center">
+Figura 7. Conexión básica de un LED a un GPIO del ESP32. 
+</p>
+</figcaption>
+</figure>
+
+
+Una vez conectado, el LED puede controlarse mediante `digitalWrite()`, estableciendo HIGH o LOW para encenderlo o apagarlo.
+
+### 2.1.3. Pulsador - Push Button
+
+El pulsador es un interruptor momentáneo que une sus terminales cuando se presiona. Para que el ESP32 pueda detectar su estado de manera confiable, es necesario definir un valor lógico estable cuando el botón **no** está siendo presionado. Esto se consigue utilizando resistencias de *pull-up* o *pull-down*. Para eliminar el efecto de rebote de estos componentes, se puede emplear un condensador en paralelo.
+
+### Pull-up
+
+En una configuración con pull-up, el pin se mantiene en estado HIGH por defecto, y al presionar el botón se conecta a GND, produciendo un estado LOW.
+
+<figure>
+<p align="center">
+<img width="283" height="300" img src="https://github.com/user-attachments/assets/fc51cea5-6cac-4bdb-aca6-71d18b087cc7 ">
+<img width="256" height="299" img src="https://github.com/user-attachments/assets/5c45b147-7c0e-4a66-91e0-85fe56a3b91d ">
+</p>
+<figcaption>
+<p align="center">
+Figura 8. Configuración pull-up para un pulsador.
+</p>
+</figcaption>
+</figure>
+
+### Pull-down
+
+En una configuración con pull-down, el pin permanece en LOW hasta que el botón es presionado y conecta el pin a 3.3 V.
+
+<figure>
+<p align="center">
+<img width="276" height="299" img src="https://github.com/user-attachments/assets/d45b2c37-0c8b-445d-82d6-cb317b774a0f ">
+<img width="252" height="300" img src="https://github.com/user-attachments/assets/ba289ec8-20d2-4d9f-9d02-87e1ecf73236 ">
+</p>
+<figcaption>
+<p align="center">
+Figura 9. Configuración pull-down para un pulsador.
+</p>
+</figcaption>
+</figure>
+
+### Pull-up interno
+
+El ESP32 incorpora resistencias internas, por lo que puede usarse la configuración:
+
+```cpp
+pinMode(pinBoton, INPUT_PULLUP);
+```
+En este caso, el botón se conecta directamente entre el pin y GND. Esta es la configuración recomendada en el laboratorio por su simplicidad y estabilidad.
