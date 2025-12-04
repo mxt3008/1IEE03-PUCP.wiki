@@ -718,3 +718,174 @@ Durante la práctica del laboratorio se emplearán principalmente:
 
 El objetivo es que el estudiante logre configurar correctamente estos periféricos, interpretar su funcionamiento y aplicarlos en circuitos básicos con el ESP32-WROOM-32.
 
+***
+
+
+# 4. Programación del ESP32 en Arduino IDE
+
+En esta sección se describe el entorno de programación que se utilizará durante la sesión de laboratorio. El Arduino IDE ofrece una plataforma sencilla, estable y ampliamente documentada para desarrollar firmware en el ESP32. A diferencia de entornos más avanzados, su uso permite centrarse en los conceptos esenciales de programación embebida sin distraerse con configuraciones complejas, facilitando el aprendizaje de los conceptos iniciales de entrada/salida, temporización y control de periféricos.
+
+El estudiante deberá ser capaz de escribir, compilar y cargar programas en el ESP32-WROOM-32, así como interpretar las salidas del Monitor Serial para comprender el funcionamiento de su circuito.
+
+## 4.1. Arduino IDE
+
+El Arduino IDE es un entorno de desarrollo ligero que soporta directamente la compilación y carga de programas hacia el ESP32 mediante una extensión oficial de Espressif. Permite escribir código en un lenguaje basado en C/C++, estructurado en dos funciones principales: `setup()` y `loop()`.
+
+La instalación del soporte para ESP32 consiste en agregar la URL correspondiente en el gestor de tarjetas y seleccionar la placa adecuada. Una vez configurado, el IDE permite realizar todo el ciclo de desarrollo desde un solo lugar: escritura, verificación, carga y depuración mediante el puerto serial.
+
+## 4.2. Configuración inicial del Arduino IDE para ESP32
+
+Antes de comenzar cualquier práctica es necesario preparar el entorno con los siguientes pasos:
+
+1. Abrir el Arduino IDE y dirigirse a **Archivo → Preferencias**.
+2. En el campo *URL adicional para gestor de tarjetas*, agregar:
+    
+    `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+    
+3. Abrir **Herramientas → Placa → Gestor de tarjetas** e instalar la tarjeta **ESP32** de Espressif.
+4. Seleccionar la placa **ESP32 Dev Module** (que es compatible con el ESP32-WROOM-32 de 38 pines).
+5. Escoger el puerto adecuado en **Herramientas → Puerto**, generalmente detectado automáticamente al conectar el cable USB.
+
+Una vez completados estos pasos, el entorno está listo para compilar y cargar programas al microcontrolador.
+
+## 4.3. Estructura básica de un programa
+
+El modelo de ejecución del ESP32 se basa en dos bloques principales: `setup()` y `loop()`. Esta estructura es la misma utilizada en otros microcontroladores compatibles con Arduino, pero ejecutada sobre el hardware del ESP32.
+
+Ejemplo de estructura mínima:
+
+```cpp
+void setup() {
+  // configuración inicial
+}
+
+void loop() {
+  // ejecución continua
+}
+```
+
+### 4.3.1. `setup()`
+
+Esta función se ejecuta una sola vez al iniciar o reiniciar el microcontrolador.
+
+En ella se configuran pines, parámetros de comunicación, inicialización de sensores, PWM, I²C, SPI y cualquier otro módulo necesario.
+
+Ejemplo básico:
+
+```cpp
+void setup() {
+  pinMode(2, OUTPUT);     // configurar GPIO 2 como salida
+  Serial.begin(115200);   // iniciar comunicación serial
+}
+```
+
+### 4.3.2. `loop()`
+
+Esta función se ejecuta de manera continua e infinita. Representa el comportamiento principal del programa, encargado de leer sensores, actualizar actuadores, procesar señales o enviar datos.
+
+Ejemplo básico:
+
+```cpp
+void loop() {
+  digitalWrite(2, HIGH);
+  delay(500);
+  digitalWrite(2, LOW);
+  delay(500);
+}
+```
+
+En este ejemplo, el LED conectado al GPIO 2 parpadea indefinidamente.
+
+## 4.4. Configuración de pines
+
+La función `pinMode()` permite establecer el modo de funcionamiento de un pin GPIO. Generalmente se definirá como entrada, entrada con resistencia pull-up interna o salida. Esta configuración determina si el pin leerá información del entorno o controlará un dispositivo externo.
+
+Ejemplos típicos:
+
+```cpp
+pinMode(4, INPUT);
+pinMode(5, OUTPUT);
+pinMode(12, INPUT_PULLUP);
+```
+
+Una configuración incorrecta del pin puede producir lecturas inestables o incluso dañar el componente conectado.
+
+## 4.5. Lectura de señales digitales
+
+La lectura digital permite detectar si un pin se encuentra en estado lógico alto o bajo. Es útil en pulsadores, interruptores o sensores digitales simples. El ESP32 interpreta un nivel cercano a 3.3 V como HIGH y un nivel cercano a 0 V como LOW.
+
+Ejemplo:
+
+```cpp
+int estado = digitalRead(4);
+```
+
+El valor leído puede emplearse para activar o desactivar actuadores o para registrar eventos.
+
+## 4.6. Lectura de señales analógicas
+
+El ESP32 incluye conversores analógico-digital (ADC) de 12 bits que permiten medir señales continuas en un rango aproximado de 0 a 3.3 V. La lectura se expresa como un número entre 0 y 4095.
+
+```cpp
+int valor = analogRead(34);
+```
+
+Este tipo de lectura se emplea en sensores como LDRs, potenciómetros o divisores de voltaje.
+
+## 4.7. Escritura digital
+
+Para activar actuadores sencillos, como LEDs o buzzers, se utiliza la escritura digital:
+
+```cpp
+digitalWrite(5, HIGH);
+digitalWrite(5, LOW);
+```
+
+El comportamiento del dispositivo dependerá de su conexión eléctrica y del estado lógico del pin.
+
+## 4.8. Temporización
+
+El control del tiempo es esencial para crear secuencias, retardos o mediciones. Las funciones más utilizadas son `delay()`, que detiene la ejecución durante un número de milisegundos, y `millis()`, que devuelve el tiempo transcurrido desde el inicio del programa.
+
+```cpp
+delay(500);
+unsigned long t = millis();
+```
+
+Estas herramientas permiten coordinar lecturas periódicas o generar patrones de parpadeo.
+
+## 4.9. PWM
+
+El ESP32 genera señales PWM mediante su módulo LEDC. Esto permite regular la intensidad de un LED o generar tonos para un buzzer. La señal PWM se define por un ciclo de trabajo que determina el porcentaje de tiempo en que el pin se mantiene en nivel alto.
+
+Ejemplo mínimo:
+
+```cpp
+ledcSetup(0, 5000, 8);
+ledcAttachPin(5, 0);
+ledcWrite(0, 128);   // ciclo de trabajo del 50%
+```
+
+## 4.10. Comunicación serial
+
+La comunicación serial permite enviar información desde el ESP32 hacia el computador. Esto resulta fundamental para visualizar lecturas de sensores, depurar y comprender el comportamiento del programa durante el laboratorio.
+
+```cpp
+Serial.begin(115200);
+Serial.println("Iniciando...");
+```
+
+Gracias al Monitor Serial del IDE, se puede observar el funcionamiento interno del microcontrolador en tiempo real.
+
+## 4.11. Librerías adicionales
+
+El Arduino IDE permite extender sus capacidades mediante librerías externas. Algunas de las más utilizadas con el ESP32 son:
+
+- **Wire.h** → comunicación I²C
+- **SPI.h** → comunicación SPI
+- **ESP32Servo.h** → control de servomotores
+- **DHTesp.h** → lectura de sensores DHT
+- **NewPing** (solo para ultrasonido, si se requiere)
+
+Durante esta sesión se utilizarán únicamente librerías básicas, pero en próximas prácticas se incorporarán librerías de sensores y módulos adicionales, así como herramientas necesarias para IA embebida (TinyML).
+
