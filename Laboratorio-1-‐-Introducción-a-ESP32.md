@@ -531,8 +531,8 @@ El cable amarillo o naranja (señal) se conecta a un GPIO con capacidad PWM, el 
 
 <figure>
 <p align="center">
-<img width="549" height="400" img src="https://github.com/user-attachments/assets/7824f2e3-316f-4397-9d20-ee902f024416">
-<img width="400" height="400" img src="https://github.com/user-attachments/assets/8b18402d-9559-4d66-bdf4-e6b5eff1f267">
+<img width="480" height="350" img src="https://github.com/user-attachments/assets/7824f2e3-316f-4397-9d20-ee902f024416">
+<img width="350" height="350" img src="https://github.com/user-attachments/assets/8b18402d-9559-4d66-bdf4-e6b5eff1f267">
 </p>
 <figcaption>
 <p align="center">
