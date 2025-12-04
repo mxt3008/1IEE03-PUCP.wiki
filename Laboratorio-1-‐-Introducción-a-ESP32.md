@@ -160,7 +160,7 @@ El módulo de 38 pines basado en el ESP32-WROOM-32 organiza sus pines alrededor 
 
 <figure>
 <p align="center">
-<img width="1324" height="540" img src="https://github.com/user-attachments/assets/88ce304a-5e40-42af-a1cd-1c727c9fb307">
+<img width="800" height="326" img src="https://github.com/user-attachments/assets/88ce304a-5e40-42af-a1cd-1c727c9fb307">
 </p>
 <figcaption>
 <p align="center">
