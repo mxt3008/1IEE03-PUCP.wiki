@@ -877,7 +877,55 @@ Serial.println("Iniciando...");
 
 Gracias al Monitor Serial del IDE, se puede observar el funcionamiento interno del microcontrolador en tiempo real.
 
-## 4.11. Librerías adicionales
+## 4.11. Instrucciones de control
+
+Las instrucciones de control definen la lógica del programa y determinan cómo reaccionará el ESP32 ante diferentes condiciones o eventos. En el contexto de los sistemas embebidos, estas estructuras permiten interpretar sensores, activar actuadores y coordinar acciones en función del tiempo o del estado del sistema.
+
+Se presentan las estructuras más empleadas en esta sesión.
+
+### 4.11.1. Condicional: `if` / `else`
+
+Permite ejecutar un bloque de instrucciones solo cuando se cumple una condición. Si la condición no se cumple, puede ejecutarse un bloque alternativo mediante `else`.
+
+En el siguiente ejemplo, el ESP32 enciende un LED cuando el pin 4 está en nivel alto. Si el valor leído es bajo, el LED se apaga. Es una lógica típica al trabajar con pulsadores o sensores digitales.
+
+```cpp
+int valor = digitalRead(4);
+if (valor == HIGH) {
+  digitalWrite(2, HIGH);
+} else {
+  digitalWrite(2, LOW);
+}
+```
+
+### 4.11.2. Bucle contado: `for`
+
+Ejecuta un bloque de instrucciones un número definido de veces. Es útil cuando se requiere repetición controlada, como patrones de parpadeo, secuencias o recorridos sobre un arreglo.
+
+```cpp
+for (int i = 0; i < 10; i++) {
+  digitalWrite(2, HIGH);
+  delay(100);
+  digitalWrite(2, LOW);
+  delay(100);
+}
+```
+
+El LED conectado al GPIO 2 parpadea 10 veces, con intervalos de 100 ms. El contador i determina la cantidad de repeticiones, controlando de manera precisa la duración del patrón.
+
+### 4.11.3. Bucle condicional: `while`
+
+Repite un bloque de instrucciones mientras una condición sea verdadera. Se utiliza para esperar un evento, mantener un estado o supervisar una variable hasta que cambie.
+
+```cpp
+while (digitalRead(13) == LOW) {
+  // Esperando a que el botón sea presionado
+}
+```
+
+El ESP32 permanece detenido dentro del bucle mientras el botón conectado al pin 13 esté sin presionar (estado LOW). Cuando el estado cambia, el programa continúa. Este patrón es común en sistemas que requieren sincronización con el usuario o con un sensor.
+
+## 4.12. Librerías adicionales
 
 El Arduino IDE permite extender sus capacidades mediante librerías externas. Algunas de las más utilizadas con el ESP32 son:
 
