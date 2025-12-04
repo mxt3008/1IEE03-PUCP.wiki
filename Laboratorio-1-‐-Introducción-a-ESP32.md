@@ -550,8 +550,8 @@ La conexión típica es: TRIG a un GPIO de salida, ECHO a un GPIO de entrada (co
 
 <figure>
 <p align="center">
-<img width="568" height="400" img src="https://github.com/user-attachments/assets/364cdf51-6c69-4a7a-9a8d-9fb631f2a061">
-<img width="400" height="400" img src="https://github.com/user-attachments/assets/af68aaa4-3c72-4646-8fdb-ba3679fcff8b">
+<img width="497" height="350" img src="https://github.com/user-attachments/assets/364cdf51-6c69-4a7a-9a8d-9fb631f2a061">
+<img width="350" height="350" img src="https://github.com/user-attachments/assets/af68aaa4-3c72-4646-8fdb-ba3679fcff8b">
 </p>
 <figcaption>
 <p align="center">
