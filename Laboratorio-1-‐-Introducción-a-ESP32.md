@@ -937,3 +937,33 @@ El Arduino IDE permite extender sus capacidades mediante librerías externas. Al
 
 Durante esta sesión se utilizarán únicamente librerías básicas, pero en próximas prácticas se incorporarán librerías de sensores y módulos adicionales, así como herramientas necesarias para IA embebida (TinyML).
 
+
+***
+
+# Referencias
+
+[1] Naylamp Mechatronics, “ESP32 DevKitC V4 – WiFi Micro-USB,” Naylamp Mechatronics. [Online]. Available: https://naylampmechatronics.com/espressif-esp/1011-esp32-devkitc-v4-esp32-wifi-micro-usb.html
+
+[2] Naylamp Mechatronics, “ESP-WROOM-32 – WiFi,” Naylamp Mechatronics. [Online]. Available: https://naylampmechatronics.com/espressif-esp/382-esp-wroom-32-esp32-wifi.html
+
+[3] Last Minute Engineers, “ESP32 WROOM-32 Pinout Reference,” LastMinuteEngineers.com. [Online]. Available: https://lastminuteengineers.com/esp32-wroom-32-pinout-reference
+
+[4] Espressif Systems, “ESP32-WROOM-32E / ESP32-WROOM-32UE Datasheet,” Espressif Documentation. [Online]. Available: https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+
+[5] J’Entreprends la Relève, “Placa Breakout ESP32 38 Pines – Expansor GPIO,” jentreprendslareleve.com. [Online]. Available: https://jentreprendslareleve.com/Placa-Breakout-ESP32-38-Pines-Expansor-GPIO-Compatible-WROOM-g-555382
+
+[6] PicStart35, “Proyectos Electrónicos,” picstart35.blogspot.com. [Online]. Available: https://picstart35.blogspot.com/p/blog-page_16.html
+
+[7] Sigma Electrónica, “Componentes Electrónicos,” sigmaelectronica.net. [Online]. Available: https://www.sigmaelectronica.net/
+
+[8] Wikipedia, “Placa de pruebas,” Wikipedia. [Online]. Available: https://es.wikipedia.org/wiki/Placa_de_pruebas
+
+[9] Naylamp Mechatronics, “Sensor Fotorresistencia LDR-5528,” Naylamp Mechatronics. [Online]. Available: https://naylampmechatronics.com/sensores-luz-y-sonido/241-sensor-fotorresistencia-ldr-5528.html
+
+[10] Wikipedia, “Potenciómetro,” Wikipedia. [Online]. Available: [https://es.wikipedia.org/wiki/Potenciómetro](https://es.wikipedia.org/wiki/Potenci%C3%B3metro)
+
+[11] Fruugo, “12 V Electronic Piezo Buzzer,” Fruugo. [Online]. Available: https://www.fruugo.ae/buzzer-12v-electronic-8595db-3-24v-active-piezo-buzzer-t-continuous-buzzer-alarm-sound-100mm-length-buzzer-1pc/p-174342926-372861783
+
+[12] Steren, “Servomotor con torque de 10 kgf·cm,” Steren. [Online]. Available: https://www.steren.com.mx/servomotor-con-torque-de-10-kgf-cm.html
+
+[13] Naylamp Mechatronics, “Sensor ultrasónico HC-SR04,” Naylamp Mechatronics. [Online]. Available: https://naylampmechatronics.com/sensores-proximidad/10-sensor-ultrasonido-hc-sr04.html
